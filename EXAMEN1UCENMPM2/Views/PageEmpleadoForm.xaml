@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+x:Class="EXAMEN1UCENMPM2.Views.PageEmpleadoForm"
+Title="Agregar Empleado">
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+
+            <Frame CornerRadius="80" HeightRequest="160" WidthRequest="160" HorizontalOptions="Center">
+                <Image x:Name="ImgFoto" Aspect="AspectFill" />
+            </Frame>
+
+
+            <Button Text="Tomar Foto" Clicked="OnTakePhotoClicked" />
+
+
+            <Entry x:Name="EntryNombre" Placeholder="Nombre completo" />
+
+
+            <DatePicker x:Name="DatePickerIngreso" />
+
+
+            <Entry x:Name="EntryPuesto" Placeholder="Puesto" />
+
+
+            <Entry x:Name="EntryCorreo" Placeholder="Correo" Keyboard="Email" />
+
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Guardar" Clicked="OnGuardarClicked" HorizontalOptions="FillAndExpand" />
+                <Button Text="Cancelar" Clicked="OnCancelarClicked" HorizontalOptions="FillAndExpand" />
+            </HorizontalStackLayout>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

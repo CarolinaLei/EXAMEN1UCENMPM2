@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+x:Class="EXAMEN1UCENMPM2.Views.PageListEmpleados"
+Title="Empleados">
+
+
+    <StackLayout>
+        <RefreshView x:Name="RefreshViewEmpleados" Command="{Binding RefreshCommand}">
+            <CollectionView x:Name="CollectionEmpleados" SelectionMode="None" ItemsSource="{Binding Empleados}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="8" Padding="8" CornerRadius="8">
+                            <HorizontalStackLayout Spacing="10">
+                                <Image WidthRequest="64" HeightRequest="64" Aspect="AspectFill">
+                                    <Image.Source>
+                                        <Binding Path="Foto" Converter="{StaticResource Base64ToImageConverter}" />
+                                    </Image.Source>
+                                </Image>
+
+
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Nombre}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Puesto}" />
+                                    <Label Text="{Binding Correo}" />
+                                    <Label Text="{Binding Fecha_ingreso, StringFormat='{0:dd/MM/yyyy}'}" />
+                                </VerticalStackLayout>
+
+
+                            </HorizontalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+
+        <Button Text="Agregar Empleado" Clicked="OnAgregarClicked" />
+    </StackLayout>
+</ContentPage>
